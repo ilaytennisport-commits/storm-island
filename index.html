@@ -102,6 +102,13 @@ h1{margin:0;font-weight:900;font-size:clamp(40px,8vw,68px);line-height:1;color:#
 @keyframes pop{from{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}to{transform:scale(1);opacity:1}}
 @keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
+#inst2{margin-top:14px;font:700 15px Rubik,sans-serif;color:#2a1600;background:#7fd3ff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+#instm{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(5,4,20,.75);padding:16px}
+.imc{background:#241650;border:2px solid #7fd3ff;border-radius:18px;padding:18px 22px;max-width:420px;width:100%;max-height:100%;overflow:auto}
+.imc h2{margin:0 0 8px;font-size:22px;color:#ffc531}
+.imc ol{margin:0 0 14px;padding-inline-start:22px;font-size:16px;line-height:1.5}
+.imc li{margin-bottom:6px}
+.imb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.imb .play{width:auto;font-size:18px;padding:9px 26px}.imb .sec{font-size:15px}
 #inst{font:700 13px Rubik,sans-serif;color:#2a1600;background:#7fd3ff;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
 #rot{position:fixed;inset:0;background:#120a3a;display:none;place-items:center;text-align:center;font-size:22px;font-weight:900;padding:30px;z-index:9}
 #rot small{display:block;font-size:15px;font-weight:500;margin-top:10px;opacity:.8}
@@ -144,7 +151,8 @@ h1{margin:0;font-weight:900;font-size:clamp(40px,8vw,68px);line-height:1;color:#
  <div class="skins" id="skins"></div>
 </div>
 <div id="end" class="ov hide"><div class="ecard"><div id="place">#1</div><h1 id="etitle">ניצחון!</h1><p id="emsg"></p><div class="stats" id="stats"></div><div class="ebtn"><button class="play" id="again">שחק שוב</button><button class="sec" id="tolobby">חזרה ללובי</button></div></div></div>
-<div id="welcome"><div><p class="wl">ברוכים הבאים למשחק של <b>עילאי כהן</b></p><h1>סערת האי</h1><button class="play" id="enter">כניסה למשחק</button><small>מומלץ לשחק כשהטלפון לרוחב</small></div></div>
+<div id="welcome"><div><p class="wl">ברוכים הבאים למשחק של <b>עילאי כהן</b></p><h1>סערת האי</h1><button class="play" id="enter">כניסה למשחק</button><div><button id="inst2" class="hide">התקן כאפליקציה בטלפון</button></div><small>מומלץ לשחק כשהטלפון לרוחב</small></div></div>
+<div id="instm" class="hide" role="dialog" aria-modal="true" aria-labelledby="imt"><div class="imc"><h2 id="imt">התקנה</h2><ol id="ims"></ol><div class="imb"><button id="imcopy" class="sec">העתק קישור</button><button id="imclose" class="play">הבנתי</button></div></div></div>
 <div id="rot">סובב את הטלפון לרוחב<small>המשחק בנוי למסך רחב</small></div>
 <script src="vendor/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
@@ -447,8 +455,30 @@ addEventListener('resize',resize);
 lobby();resize();$('load').classList.add('hide');requestAnimationFrame(loop);
 }
 let deferredInstall=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('inst').classList.remove('hide')});
-$('inst').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$('inst').classList.add('hide')};
+const installed=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const instBtns=['inst','inst2'];
+function showInst(){instBtns.forEach(id=>$(id).classList.toggle('hide',installed()))}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;showInst()});
+addEventListener('appinstalled',()=>{deferredInstall=null;instBtns.forEach(id=>$(id).classList.add('hide'));$('instm').classList.add('hide')});
+function guide(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+ const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|Telegram|; wv\)/.test(ua);
+ let t,s;
+ if(inApp){t='פותחים קודם בדפדפן';s=['לוחצים על שלוש הנקודות או על כפתור השיתוף בפינה','בוחרים "פתח בדפדפן" (או "פתח בספארי" / "פתח בכרום")','שם לוחצים שוב על "התקן כאפליקציה"']}
+ else if(ios&&/CriOS/.test(ua)){t='התקנה באייפון (כרום)';s=['לוחצים על כפתור השיתוף בשורת הכתובת למעלה (ריבוע עם חץ)','גוללים ובוחרים "הוסף למסך הבית"','לוחצים "הוסף" – והאייקון של סערת האי יופיע במסך הבית']}
+ else if(ios&&/FxiOS|EdgiOS/.test(ua)){t='התקנה באייפון';s=['לוחצים על התפריט (שלושה פסים או נקודות) למטה','בוחרים "שתף" ואז "הוסף למסך הבית"','לוחצים "הוסף"']}
+ else if(ios){t='התקנה באייפון (ספארי)';s=['לוחצים על כפתור השיתוף בתחתית המסך (ריבוע עם חץ למעלה)','גוללים למטה ובוחרים "הוסף למסך הבית"','לוחצים "הוסף" – והאייקון של סערת האי יופיע במסך הבית']}
+ else if(and&&/SamsungBrowser/.test(ua)){t='התקנה בסמסונג אינטרנט';s=['לוחצים על התפריט (שלושה פסים) בתחתית','בוחרים "הוסף דף אל" ואז "מסך הבית"','לוחצים "הוסף"']}
+ else if(and&&/Firefox/.test(ua)){t='התקנה בפיירפוקס';s=['לוחצים על התפריט (שלוש נקודות)','בוחרים "התקנה" או "הוספה למסך הבית"','מאשרים']}
+ else if(and&&/EdgA/.test(ua)){t='התקנה באדג׳';s=['לוחצים על התפריט (שלוש נקודות) בתחתית','בוחרים "הוסף לטלפון"','מאשרים "התקן"']}
+ else if(and){t='התקנה באנדרואיד';s=['לוחצים על התפריט (שלוש נקודות) בפינה העליונה','בוחרים "התקנת אפליקציה" או "הוספה למסך הבית"','מאשרים "התקן"']}
+ else if(/Safari/.test(ua)&&!/Chrome|Edg/.test(ua)){t='התקנה במק (ספארי)';s=['בתפריט "קובץ" בוחרים "הוסף ל-Dock"','לוחצים "הוסף"']}
+ else{t='התקנה במחשב';s=['בשורת הכתובת לוחצים על סמל ההתקנה (מסך עם חץ), או בתפריט ⋮ בוחרים "התקן סערת האי"','מאשרים "התקן"']}
+ $('imt').textContent=t;$('ims').innerHTML='';s.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('ims').appendChild(li)});$('instm').classList.remove('hide')}
+async function doInstall(){if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;showInst();return}guide()}
+instBtns.forEach(id=>$(id).onclick=doInstall);
+$('imclose').onclick=()=>$('instm').classList.add('hide');
+$('imcopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('imcopy').textContent='הקישור הועתק'}catch(e){$('imcopy').textContent=location.href.split('#')[0]}};
+showInst();
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(window.THREE)main();else $('load').textContent='לא הצלחתי לטעון את המנוע התלת־ממדי. בדוק את החיבור לאינטרנט ונסה שוב.';
 }
