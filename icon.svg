@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#6a2fd0"/><stop offset=".6" stop-color="#2a1270"/><stop offset="1" stop-color="#120a3a"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb0f0"/><stop offset="1" stop-color="#1a6fb0"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="300" r="190" fill="none" stroke="#b57bff" stroke-width="14" stroke-dasharray="30 18" opacity=".8"/>
+<ellipse cx="256" cy="372" rx="170" ry="52" fill="url(#sea)"/>
+<polygon points="120,372 180,312 236,330 292,288 350,318 396,372" fill="#e8d39a"/>
+<polygon points="140,366 186,318 238,336 292,296 346,322 380,366" fill="#62ae48"/>
+<polygon points="292,296 346,322 380,366 292,366" fill="#4f9a35"/>
+<polygon points="200,330 214,280 228,330" fill="#2f8a3c"/><polygon points="206,312 214,262 222,312" fill="#48b856"/>
+<polygon points="312,312 328,256 344,312" fill="#2f8a3c"/><polygon points="319,290 328,238 337,290" fill="#48b856"/>
+<polygon points="282,70 196,230 254,230 222,350 330,186 270,186 312,70" fill="#ffc531" stroke="#a2410e" stroke-width="10" stroke-linejoin="round"/>
+</svg>
