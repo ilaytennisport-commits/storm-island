@@ -474,7 +474,7 @@ function guide(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(
  else if(/Safari/.test(ua)&&!/Chrome|Edg/.test(ua)){t='התקנה במק (ספארי)';s=['בתפריט "קובץ" בוחרים "הוסף ל-Dock"','לוחצים "הוסף"']}
  else{t='התקנה במחשב';s=['בשורת הכתובת לוחצים על סמל ההתקנה (מסך עם חץ), או בתפריט ⋮ בוחרים "התקן סערת האי"','מאשרים "התקן"']}
  $('imt').textContent=t;$('ims').innerHTML='';s.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('ims').appendChild(li)});$('instm').classList.remove('hide')}
-async function doInstall(){if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;showInst();return}guide()}
+async function doInstall(){if(deferredInstall){try{await deferredInstall.prompt();await deferredInstall.userChoice}catch(e){guide()}deferredInstall=null;showInst();return}guide()}
 instBtns.forEach(id=>$(id).onclick=doInstall);
 $('imclose').onclick=()=>$('instm').classList.add('hide');
 $('imcopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('imcopy').textContent='הקישור הועתק'}catch(e){$('imcopy').textContent=location.href.split('#')[0]}};

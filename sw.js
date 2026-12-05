@@ -1,5 +1,5 @@
 // Offline support: after the first visit the game works without internet.
-const CACHE = 'storm-island-v2';
+const CACHE = 'storm-island-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './vendor/three.min.js'];
 
 self.addEventListener('install', e => {
